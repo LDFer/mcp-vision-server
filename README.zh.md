@@ -126,3 +126,18 @@ pnpm build       # 生成 lib/
 ```
 
 e2e 套件会启动真实 bin 走真实 stdio，并用 HTTP 桩服务一个 OpenAI 兼容 API；不需要任何 API key。
+
+## Vision Bridge（给纯文本模型粘贴图片）
+
+[`vision-bridge.mjs`](vision-bridge.mjs) 是一个 OpenAI 兼容的剥离代理（与 [codex-vision-bridge](https://github.com/tkr520521/codex-vision-bridge) 同一模式）：带图片的请求由识图 MCP 服务器回答，纯文本请求原样转发给真实的纯文本上游。
+
+```sh
+# 1. 填入文本上游的 key（仅文本透传需要）
+copy vision-bridge.env.example vision-bridge.env
+# 2. 启动桥接
+start-vision-bridge.cmd        # 或：node vision-bridge.mjs
+# 3. 把 provider 指向 http://127.0.0.1:8787/v1，并声明模型 input: [text, image]
+#    （例如 settings.yaml 里的 pi-ai provider 条目）
+```
+
+Fail-open：视觉服务失败时请求回退为原样透传，不会中断正常流程。

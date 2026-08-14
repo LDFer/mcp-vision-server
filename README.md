@@ -126,3 +126,18 @@ pnpm build       # emit lib/
 ```
 
 The e2e suite spawns the real bin over stdio and serves a stub OpenAI-compatible API over HTTP; no API key is needed.
+
+## Vision Bridge (paste images into text-only models)
+
+[`vision-bridge.mjs`](vision-bridge.mjs) is an OpenAI-compatible strip proxy (the same pattern as [codex-vision-bridge](https://github.com/tkr520521/codex-vision-bridge)) that gives text-only models image input: requests carrying image parts are answered by the vision MCP server, text-only requests pass through unchanged to the real text-only upstream.
+
+```sh
+# 1. Fill in the text-upstream key (only needed for text passthrough)
+copy vision-bridge.env.example vision-bridge.env
+# 2. Start the bridge
+start-vision-bridge.cmd        # or: node vision-bridge.mjs
+# 3. Point a provider at http://127.0.0.1:8787/v1 and declare the model
+#    with input: [text, image] (e.g. a pi-ai provider entry in settings.yaml)
+```
+
+Fail-open: when the vision service fails, the request falls back to passthrough instead of breaking.
