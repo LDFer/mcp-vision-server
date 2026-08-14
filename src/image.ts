@@ -1,6 +1,6 @@
 /**
  * Image source resolution: URL download, local file read, or base64 data URL.
- * @module @deepseek-ai/dsh-mcp-vision-server/image
+ * @module mcp-vision-server/image
  */
 
 import { readFile } from 'node:fs/promises'

@@ -1,6 +1,6 @@
 /**
  * OpenAI-compatible vision API client.
- * @module @deepseek-ai/dsh-mcp-vision-server/vision
+ * @module mcp-vision-server/vision
  */
 
 import type { ResolvedImage } from './image.ts'

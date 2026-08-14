@@ -16,6 +16,8 @@ npx -y mcp-vision-server
 
 传 `--help` 打印环境变量说明。本地从源码运行：`pnpm install && pnpm build && node lib/bin.js`。
 
+bin 启动时也会读取同目录的 `.env` 文件（把 `.env.example` 复制为 `.env` 并填写即可）；环境里已有的变量永远优先于 `.env` 中的值。
+
 ### 从 DSH 连接
 
 在 `cordis.yml` 中加一个 `@deepseek-ai/dsh-mcp-client` 实例：

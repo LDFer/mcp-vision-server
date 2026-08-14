@@ -1,6 +1,6 @@
 /**
  * Environment-variable configuration for the vision MCP server.
- * @module @deepseek-ai/dsh-mcp-vision-server/config
+ * @module mcp-vision-server/config
  */
 
 /** Default OpenAI-compatible API root URL, without trailing slash. */

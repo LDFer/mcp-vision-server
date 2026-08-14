@@ -1,6 +1,6 @@
 /**
  * Vision MCP server: registers the `analyze_image` tool.
- * @module @deepseek-ai/dsh-mcp-vision-server
+ * @module mcp-vision-server
  */
 
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'

@@ -16,6 +16,8 @@ npx -y mcp-vision-server
 
 Pass `--help` to print the environment-variable reference. To run from a checkout instead of npm: `pnpm install && pnpm build && node lib/bin.js`.
 
+The bin also reads a `.env` file placed next to it (copy `.env.example` to `.env` and fill it in); variables already present in the environment always win over `.env` values.
+
 ### Connect from DSH
 
 Add one `@deepseek-ai/dsh-mcp-client` instance to `cordis.yml`:
